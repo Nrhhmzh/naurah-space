@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+	<defs>
+		<linearGradient id="sky" x1="120" y1="0" x2="850" y2="600" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#f8e9f2" />
+			<stop offset="1" stop-color="#e7e9f8" />
+		</linearGradient>
+		<linearGradient id="panel" x1="500" y1="180" x2="780" y2="450" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#d8c8e8" />
+			<stop offset="1" stop-color="#c1d3e2" />
+		</linearGradient>
+	</defs>
+	<path fill="url(#sky)" d="M0 0h960v600H0z" />
+	<circle cx="822" cy="106" r="118" fill="#fff" fill-opacity=".4" />
+	<rect x="34" y="32" width="892" height="536" rx="22" fill="#fff" fill-opacity=".78" />
+	<path d="M34 99h892" stroke="#e9e4ed" stroke-width="2" />
+	<circle cx="67" cy="65" r="6" fill="#d9aeca" />
+	<circle cx="89" cy="65" r="6" fill="#e9c99c" />
+	<circle cx="111" cy="65" r="6" fill="#a9c8b7" />
+	<text x="146" y="71" fill="#76677B" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">A LITTLE PROJECT</text>
+	<rect x="731" y="48" width="166" height="34" rx="17" fill="#f3e8f0" />
+	<circle cx="751" cy="65" r="4" fill="#c985a9" />
+	<text x="764" y="70" fill="#8D6C83" font-family="Arial, sans-serif" font-size="12" font-weight="700">IN PROGRESS</text>
+	<text x="83" y="171" fill="#A47798" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">COMING SOON</text>
+	<text x="83" y="225" fill="#3E3748" font-family="Georgia, serif" font-size="37">Something lovely</text>
+	<text x="83" y="270" fill="#8A7099" font-family="Georgia, serif" font-size="37" font-style="italic">is taking shape.</text>
+	<text x="83" y="313" fill="#827B89" font-family="Arial, sans-serif" font-size="15">I'm putting the finishing touches on this one.</text>
+	<text x="83" y="338" fill="#827B89" font-family="Arial, sans-serif" font-size="15">Come back soon to see what's new.</text>
+	<rect x="83" y="378" width="296" height="12" rx="6" fill="#ECE7F0" />
+	<rect x="83" y="378" width="207" height="12" rx="6" fill="#C994B6" />
+	<text x="83" y="418" fill="#9A8A9B" font-family="Arial, sans-serif" font-size="12" font-weight="600">MAKING GOOD PROGRESS</text>
+	<rect x="512" y="159" width="315" height="252" rx="22" fill="url(#panel)" />
+	<rect x="535" y="182" width="269" height="205" rx="13" fill="#fff" fill-opacity=".7" />
+	<rect x="555" y="202" width="93" height="12" rx="6" fill="#E8DFEE" />
+	<rect x="555" y="226" width="168" height="8" rx="4" fill="#E9E7EF" />
+	<rect x="555" y="243" width="135" height="8" rx="4" fill="#E9E7EF" />
+	<rect x="555" y="274" width="86" height="49" rx="9" fill="#F1E6F0" />
+	<rect x="651" y="274" width="66" height="49" rx="9" fill="#E7EDF5" />
+	<rect x="727" y="274" width="57" height="49" rx="9" fill="#EDF2E9" />
+	<path d="m557 356 20-20 18 13 27-29 26 26 22-18 25 28" stroke="#BB8EAF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+	<circle cx="737" cy="352" r="18" fill="#D6C7E4" />
+	<path d="m730 352 5 5 10-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M465 461h337" stroke="#A798B4" stroke-width="9" stroke-linecap="round" />
+	<path d="m521 461 23 43h213l24-43" fill="#D7C8DF" />
+	<path d="M556 491h164" stroke="#fff" stroke-opacity=".8" stroke-width="7" stroke-linecap="round" />
+	<path d="m849 173 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-15Z" fill="#D8BE83" />
+	<path d="M433 210c11-15 24-19 38-14-3 13-13 22-31 25 15 2 26 9 31 21-16 2-28-4-38-18-8 10-18 14-30 11 6-12 16-19 30-21Z" fill="#D2C7DE" />
+</svg>

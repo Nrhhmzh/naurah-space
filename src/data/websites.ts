@@ -10,13 +10,13 @@ export const websites: Website[] = [
 		title: "Portfolio",
 		description: "My portfolio, selected work, and a little introduction to what I do.",
 		href: "https://naurahhamizah.netlify.app/",
-		theme: "mint",
+		theme: "peach",
 	},
 	{
 		title: "Naurah's Kitchen",
 		description: "A growing collection of recipes and things I love to cook.",
 		href: "https://naurahkitchen.netlify.app/",
-		theme: "peach",
+		theme: "rose",
 	},
 	{
 		title: "Becky's Paws",
@@ -27,6 +27,11 @@ export const websites: Website[] = [
 	{
 		title: "Roam with Naurah",
 		description: "A travel project is on its way. Check back soon for the first stop.",
-		theme: "rose",
+		theme: "mint",
+	},
+	{
+		title: "Book Nest",
+		description: "A growing collection of books I've read. Coming soon.",
+		theme: "blue",
 	},
 ];

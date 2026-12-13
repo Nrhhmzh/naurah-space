@@ -6,45 +6,109 @@ interface Props {
 }
 
 const { website } = Astro.props;
+const detailsId = `project-${website.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-details`;
 ---
 
-<article
-	class={`project-card project-card--${website.theme}`}
->
-	{website.href ? (
-		<div class="project-preview" data-live-preview>
-			<iframe
-				src={website.href}
-				title={`${website.title} website preview`}
-				width="1440"
-				height="900"
-				loading="lazy"
-				sandbox="allow-scripts allow-same-origin"
-				tabindex="-1"
-				aria-hidden="true"
-			></iframe>
+<article class={`project-card project-card--${website.theme}`}>
+	<div class="project-card-inner">
+		<div class="project-card-face project-card-front">
+			{website.href ? (
+				<div class="project-preview" data-live-preview>
+					<iframe
+						src={website.href}
+						title={`${website.title} website preview`}
+						width="1440"
+						height="900"
+						loading="lazy"
+						sandbox="allow-scripts allow-same-origin"
+						tabindex="-1"
+						aria-hidden="true"
+					></iframe>
+				</div>
+			) : (
+				<div class="project-preview project-preview--soon">
+					<img src="/project-previews/coming-soon.svg" alt="" />
+					<span class="coming-soon-badge">Coming soon</span>
+				</div>
+			)}
+			<div class="project-front-content">
+				<div>
+					<h2>{website.title}</h2>
+					<p class="front-hint">{website.href ? "Take a closer look" : "Coming soon"}</p>
+				</div>
+				<button
+					class="flip-button"
+					type="button"
+					data-card-toggle
+					aria-expanded="false"
+					aria-controls={detailsId}
+					aria-label={`Show details for ${website.title}`}
+				>
+					<span>Details</span>
+					<span aria-hidden="true">↗</span>
+				</button>
+			</div>
 		</div>
-	) : (
-		<div class="project-preview project-preview--soon">
-			<img src="/project-previews/roam-with-naurah.svg" alt="" />
-			<span class="coming-soon-badge">Coming soon</span>
+
+		<div class="project-card-face project-card-back" id={detailsId} aria-hidden="true" inert>
+			<div class="back-top">
+				<span class="back-label">A little about this project</span>
+				<button
+					class="flip-button flip-button--back"
+					type="button"
+					data-card-toggle
+					aria-expanded="true"
+					aria-controls={detailsId}
+					aria-label={`Show preview for ${website.title}`}
+				>
+					<span aria-hidden="true">↶</span>
+				</button>
+			</div>
+			<h3>{website.title}</h3>
+			<p class="back-description">{website.description}</p>
+			{website.href ? (
+				<a class="project-link" href={website.href} target="_blank" rel="noreferrer">
+					Visit website
+					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 11 11 5M5 5h6v6" />
+					</svg>
+				</a>
+			) : (
+				<span class="project-link project-link--soon">Coming soon</span>
+			)}
 		</div>
-	)}
-	<h2>{website.title}</h2>
-	<p class="project-description">{website.description}</p>
-	{website.href ? (
-		<a class="project-link" href={website.href} target="_blank" rel="noreferrer">
-			Visit website
-			<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M5 11 11 5M5 5h6v6" />
-			</svg>
-		</a>
-	) : (
-		<span class="project-link project-link--soon">In the works</span>
-	)}
+	</div>
 </article>
 
 <script>
+	const flipButtons = document.querySelectorAll<HTMLButtonElement>("[data-card-toggle]");
+
+	for (const button of flipButtons) {
+		button.addEventListener("click", () => {
+			const card = button.closest<HTMLElement>(".project-card");
+			if (!card) return;
+
+			const showDetails = !card.classList.contains("is-flipped");
+			const front = card.querySelector<HTMLElement>(".project-card-front");
+			const back = card.querySelector<HTMLElement>(".project-card-back");
+			if (!front || !back) return;
+
+			card.classList.toggle("is-flipped", showDetails);
+			front.toggleAttribute("inert", showDetails);
+			back.toggleAttribute("inert", !showDetails);
+			back.setAttribute("aria-hidden", String(!showDetails));
+
+			for (const control of card.querySelectorAll<HTMLButtonElement>("[data-card-toggle]")) {
+				control.setAttribute("aria-expanded", String(showDetails));
+			}
+
+			const focusTarget = card.querySelector<HTMLButtonElement>(
+				showDetails ? ".project-card-back [data-card-toggle]" : ".project-card-front [data-card-toggle]",
+			);
+			focusTarget?.focus({ preventScroll: true });
+		});
+	}
+
 	const livePreviews = document.querySelectorAll<HTMLElement>("[data-live-preview]");
 
 	for (const preview of livePreviews) {
