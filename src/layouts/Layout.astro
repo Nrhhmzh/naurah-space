@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Naurah's Space — little things I've made",
+	description = "A little corner of the internet for Naurah's websites, tiny tools, and creative experiments.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fffafc" />
+		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("naurah-space-theme");
+			const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+		</script>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

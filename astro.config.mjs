@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   server: {
-    port: 6000,
+    port: 3000,
   },
   vite: {
     plugins: [tailwindcss()],

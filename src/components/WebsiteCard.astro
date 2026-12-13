@@ -1,0 +1,61 @@
+---
+import type { Website } from "../data/websites";
+
+interface Props {
+	website: Website;
+}
+
+const { website } = Astro.props;
+---
+
+<article
+	class={`project-card project-card--${website.theme}`}
+>
+	{website.href ? (
+		<div class="project-preview" data-live-preview>
+			<iframe
+				src={website.href}
+				title={`${website.title} website preview`}
+				width="1440"
+				height="900"
+				loading="lazy"
+				sandbox="allow-scripts allow-same-origin"
+				tabindex="-1"
+				aria-hidden="true"
+			></iframe>
+		</div>
+	) : (
+		<div class="project-preview project-preview--soon">
+			<img src="/project-previews/roam-with-naurah.svg" alt="" />
+			<span class="coming-soon-badge">Coming soon</span>
+		</div>
+	)}
+	<h2>{website.title}</h2>
+	<p class="project-description">{website.description}</p>
+	{website.href ? (
+		<a class="project-link" href={website.href} target="_blank" rel="noreferrer">
+			Visit website
+			<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M5 11 11 5M5 5h6v6" />
+			</svg>
+		</a>
+	) : (
+		<span class="project-link project-link--soon">In the works</span>
+	)}
+</article>
+
+<script>
+	const livePreviews = document.querySelectorAll<HTMLElement>("[data-live-preview]");
+
+	for (const preview of livePreviews) {
+		const frame = preview.querySelector<HTMLIFrameElement>("iframe");
+		if (!frame) continue;
+
+		const fitPreview = () => {
+			frame.style.transform = `scale(${preview.clientWidth / 1440})`;
+		};
+
+		new ResizeObserver(fitPreview).observe(preview);
+		fitPreview();
+	}
+</script>
